@@ -1,48 +1,40 @@
-// BU YERGA O'ZINGIZNING WHATSAPP RAQAMINGIZNI YOZING.
-// Xalqaro format: davlat kodi bilan, + belgisisiz. Masalan: 998901234567
-const WHATSAPP_NUMBER = '998901234567';
+// Номер WhatsApp в международном формате без знака +.
+const WHATSAPP_NUMBER = '77752053850';
 
-function sendWhatsApp(productName = '') {
-  const message = productName
-    ? `Assalomu alaykum! ${productName} haqida ma'lumot olmoqchiman. Buyurtma berish shartlari qanday?`
-    : 'Assalomu alaykum! Mebellaringiz haqida ma’lumot olmoqchiman.';
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(url, '_blank');
+function sendWhatsApp(product = '') {
+  const message = product
+    ? `Здравствуйте! Меня интересует ${product}. Подскажите, пожалуйста, подробности и условия заказа.`
+    : 'Здравствуйте! Хочу узнать подробнее о вашей мебели и условиях заказа.';
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 }
 
-// Kategoriya bo'yicha mahsulotlarni saralash
-const filterButtons = document.querySelectorAll('.filter');
-const productCards = document.querySelectorAll('.product-card');
-filterButtons.forEach(button => {
+// Фильтрация товаров по категориям.
+document.querySelectorAll('.filter').forEach(button => {
   button.addEventListener('click', () => {
-    filterButtons.forEach(item => item.classList.remove('active'));
+    document.querySelectorAll('.filter').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
     const category = button.dataset.filter;
-    productCards.forEach(card => {
+    document.querySelectorAll('.product').forEach(card => {
       card.style.display = category === 'all' || card.dataset.category === category ? '' : 'none';
     });
   });
 });
 
-// Har bir mahsulot uchun alohida WhatsApp buyurtmasi
-document.querySelectorAll('.quick-order').forEach(button => {
+// Заказ выбранной модели.
+document.querySelectorAll('.order').forEach(button => {
   button.addEventListener('click', () => sendWhatsApp(button.dataset.product));
 });
-document.querySelectorAll('#contactWhatsapp, #floatingWhatsapp').forEach(link => {
+
+// Все общие ссылки WhatsApp.
+document.querySelectorAll('.whatsapp-link').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
     sendWhatsApp();
   });
 });
 
-// Mobil menyu
+// Выпадающее меню на телефонах.
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.getElementById('navMenu');
-menuToggle.addEventListener('click', () => {
-  const isOpen = navMenu.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  navMenu.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
+menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('open')));
